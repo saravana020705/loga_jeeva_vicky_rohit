@@ -11,3 +11,4 @@ class Student:
 # Daily update - added student class
 student1 = Student("John", 101, "Computer Science")
 print("Student module initialized")
+# TEAMMATE UPDATE: Added collaboration module on GitHub
