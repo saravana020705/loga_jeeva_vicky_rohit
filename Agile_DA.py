@@ -1,4 +1,8 @@
+print("=== MERGED VERSION - BOTH DEVELOPERS ===")
 print("=== AGILE DA PROJECT - DEVELOPER 1 VERSION ===")
+
+print("=== DEVELOPER 2'S VERSION OF AGILE PROJECT ===")
+
 class Student:
     def __init__(self, name, id, course):
         self.name = name
