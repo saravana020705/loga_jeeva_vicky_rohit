@@ -1,4 +1,4 @@
-# ========== STUDENT REGISTRATION MODULE ==========
+print("=== AGILE DA PROJECT - DEVELOPER 1 VERSION ===")
 class Student:
     def __init__(self, name, id, course):
         self.name = name
