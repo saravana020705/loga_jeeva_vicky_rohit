@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Portal - EDU•GATE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #e67e22, #d35400, #f1c40f, #e67e22);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2.5rem;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 500px;
+            color: white;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            transition: all 0.3s ease;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h1 {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .form-header p {
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: white;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 42px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-group .eye-icon {
+            left: auto;
+            right: 15px;
+            cursor: pointer;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remember-me input {
+            width: 16px;
+            height: 16px;
+        }
+
+        .forgot-password {
+            color: #f39c12;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .toggle-link {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #f0f0f0;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .toggle-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-section {
+            transition: all 0.5s ease-in-out;
+        }
+
+        .hidden-form {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .visible-form {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .password-strength {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .weak { background: #e74c3c; }
+        .medium { background: #f39c12; }
+        .strong { background: #2ecc71; }
+
+        .department-select {
+            position: relative;
+        }
+
+        .department-select i {
+            top: 42px;
+        }
+
+        .faculty-credentials {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            border-left: 4px solid #e67e22;
+        }
+
+        .faculty-credentials h4 {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .faculty-credentials p {
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        select option {
+            color: #333;
+            background: white;
+        }
+
+        @media (max-width: 600px) {
+            .glass-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .faculty-credentials {
+                font-size: 0.8rem;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="glass-card">
+        <!-- Login Section -->
+        <div id="login-section" class="form-section visible-form">
+            <div class="form-header">
+                <h1><i class="fas fa-chalkboard-teacher"></i> Faculty Login</h1>
+                <p>Enter your credentials to access the faculty portal</p>
+            </div>
+            
+            <form id="facultyLoginForm" action="faculty_dashboard.html" method="get">
+                <div class="form-group">
+                    <label for="facultyid"><i class="fas fa-id-badge"></i> Employee ID</label>
+                    <i class="fas fa-id-badge"></i>
+                    <input type="text" id="facultyid" name="facultyid" placeholder="Enter your Employee ID" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" name="password" placeholder="Enter your Password" required>
+                    <i class="fas fa-eye eye-icon" id="togglePassword"></i>
+                </div>
+                
+                <div class="form-footer">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <div class="faculty-credentials">
+                    <h4><i class="fas fa-info-circle"></i> Demo Credentials</h4>
+                    <p>Employee ID: <strong>EMP001</strong> | Password: <strong>faculty123</strong></p>
+                    <p>Employee ID: <strong>EMP002</strong> | Password: <strong>professor456</strong></p>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login to Faculty Portal
+                </button>
+            </form>
+            
+            <span class="toggle-link" onclick="toggleForms()">
+                <i class="fas fa-user-plus"></i> New Faculty? Create Account
+            </span>
+        </div>
+
+        <!-- Registration Section -->
+        <div id="register-section" class="form-section hidden-form">
+            <div class="form-header">
+                <h1><i class="fas fa-user-plus"></i> Faculty Registration</h1>
+                <p>Register for faculty portal access</p>
+            </div>
+            
+            <form id="facultyRegisterForm">
+                <div class="form-group">
+                    <label for="fullname"><i class="fas fa-user"></i> Full Name</label>
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="employeeid"><i class="fas fa-id-card"></i> Employee ID</label>
+                    <i class="fas fa-id-card"></i>
+                    <input type="text" id="employeeid" name="employeeid" placeholder="e.g., EMP12345" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Official Email</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" name="email" placeholder="Enter official email" required>
+                </div>
+                
+                <div class="form-group department-select">
+                    <label for="department"><i class="fas fa-building"></i> Department</label>
+                    <i class="fas fa-building"></i>
+                    <select id="department" name="department" required>
+                        <option value="" disabled selected>Select Department</option>
+                        <option value="computer-science">Computer Science</option>
+                        <option value="mathematics">Mathematics</option>
+                        <option value="physics">Physics</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="english">English</option>
+                        <option value="economics">Economics</option>
+                        <option value="biology">Biology</option>
+                        <option value="history">History</option>
+                        <option value="business">Business Administration</option>
+                        <option value="engineering">Engineering</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="designation"><i class="fas fa-user-tie"></i> Designation</label>
+                    <i class="fas fa-user-tie"></i>
+                    <select id="designation" name="designation" required>
+                        <option value="" disabled selected>Select Designation</option>
+                        <option value="professor">Professor</option>
+                        <option value="associate-professor">Associate Professor</option>
+                        <option value="assistant-professor">Assistant Professor</option>
+                        <option value="lecturer">Lecturer</option>
+                        <option value="visiting-faculty">Visiting Faculty</option>
+                        <option value="hod">Head of Department</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dob"><i class="fas fa-calendar"></i> Date of Birth</label>
+                    <i class="fas fa-calendar"></i>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sex"><i class="fas fa-venus-mars"></i> Gender</label>
+                    <i class="fas fa-venus-mars"></i>
+                    <select id="sex" name="sex" required>
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                        <option value="prefer-not-to-say">Prefer not to say</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone"><i class="fas fa-phone"></i> Contact Number</label>
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter contact number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-password"><i class="fas fa-lock"></i> Create Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="reg-password" name="reg-password" placeholder="Enter a strong password" required oninput="checkPasswordStrength(this.value)">
+                    <i class="fas fa-eye eye-icon" id="toggleRegPassword"></i>
+                    <div class="password-strength">
+                        <div class="strength-bar" id="passwordStrengthBar"></div>
+                    </div>
+                    <small style="display: block; margin-top: 5px; font-size: 0.8rem; opacity: 0.8;">
+                        Password must be at least 8 characters with uppercase, lowercase, number, and special character
+                    </small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password"><i class="fas fa-lock"></i> Confirm Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+                </div>
+                
+                <div class="faculty-credentials">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Important Information</h4>
+                    <p>Your account will be verified by the administration before activation. You will receive an email once your account is approved.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label style="font-weight: normal;">
+                        <input type="checkbox" required>
+                        I agree to the <a href="#" style="color: #f39c12;">Faculty Terms & Conditions</a> and <a href="#" style="color: #f39c12;">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="registerBtn">
+                    <i class="fas fa-user-plus"></i> Register Faculty Account
+                </button>
+            </form>
+            
+            <span class="toggle-link" onclick="toggleForms()">
+                <i class="fas fa-sign-in-alt"></i> Already have an account? Login here
+            </span>
+        </div>
+    </div>
+
+    <script>
+        function toggleForms() {
+            const loginSection = document.getElementById('login-section');
+            const registerSection = document.getElementById('register-section');
+            
+            if (loginSection.classList.contains('visible-form')) {
+                loginSection.classList.remove('visible-form');
+                loginSection.classList.add('hidden-form');
+                registerSection.classList.remove('hidden-form');
+                registerSection.classList.add('visible-form');
+            } else {
+                registerSection.classList.remove('visible-form');
+                registerSection.classList.add('hidden-form');
+                loginSection.classList.remove('hidden-form');
+                loginSection.classList.add('visible-form');
+            }
+        }
+        
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        document.getElementById('toggleRegPassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('reg-password');
+            const icon = this;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+        
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            const strengthBar = document.getElementById('passwordStrengthBar');
+            let strength = 0;
+            
+            if (password.length >= 8) strength += 25;
+            if (/[a-z]/.test(password)) strength += 25;
+            if (/[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password) || /[^A-Za-z0-9]/.test(password)) strength += 25;
+            
+            strengthBar.style.width = strength + '%';
+            
+            if (strength < 50) {
+                strengthBar.className = 'strength-bar weak';
+            } else if (strength < 75) {
+                strengthBar.className = 'strength-bar medium';
+            } else {
+                strengthBar.className = 'strength-bar strong';
+            }
+        }
+        
+        // Form validation
+        document.getElementById('facultyRegisterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const employeeId = document.getElementById('employeeid').value;
+            
+            // Employee ID validation
+            if (!employeeId.startsWith('EMP')) {
+                alert('Employee ID must start with "EMP" (e.g., EMP00123)');
+                return;
+            }
+            
+            // Password validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long!');
+                return;
+            }
+            
+            if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) {
+                alert('Password must contain at least one uppercase letter, one lowercase letter, and one number!');
+                return;
+            }
+            
+            // Phone number validation
+            const phone = document.getElementById('phone').value;
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(phone)) {
+                alert('Please enter a valid 10-digit phone number!');
+                return;
+            }
+            
+            // Show registration success message
+            if (confirm('Registration submitted successfully! Your account will be activated after admin approval. Continue to dashboard?')) {
+                window.location.href = 'faculty_dashboard.html';
+            }
+        });
+        
+        // Set date limits for date of birth
+        const today = new Date();
+        const minDate = new Date(today.getFullYear() - 65, today.getMonth(), today.getDate());
+        const maxDate = new Date(today.getFullYear() - 25, today.getMonth(), today.getDate());
+        
+        document.getElementById('dob').min = minDate.toISOString().split('T')[0];
+        document.getElementById('dob').max = maxDate.toISOString().split('T')[0];
+        
+        // Auto-format employee ID
+        document.getElementById('employeeid').addEventListener('input', function(e) {
+            let value = e.target.value.toUpperCase();
+            if (!value.startsWith('EMP')) {
+                value = 'EMP' + value.replace(/^EMP/i, '');
+            }
+            e.target.value = value;
+        });
+        
+        // Demo login functionality
+        document.getElementById('facultyLoginForm').addEventListener('submit', function(e) {
+            const employeeId = document.getElementById('facultyid').value;
+            const password = document.getElementById('password').value;
+            
+            // Demo credentials check
+            const demoCredentials = [
+                { id: 'EMP001', pass: 'faculty123' },
+                { id: 'EMP002', pass: 'professor456' },
+                { id: 'ADMIN', pass: 'admin123' }
+            ];
+            
+            const isValid = demoCredentials.some(cred => 
+                cred.id === employeeId && cred.pass === password
+            );
+            
+            if (!isValid && employeeId && password) {
+                e.preventDefault();
+                alert('Invalid credentials. Try: EMP001 / faculty123 or EMP002 / professor456');
+            }
+        });
+    </script>
+</body>
+</html>
